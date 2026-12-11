@@ -271,3 +271,8 @@ a.tl-item .tl-name{background:linear-gradient(var(--red),var(--red)) 0 100%/0 1.
 /* ---------------- propósito (Compañía) ---------------- */
 .purpose__t{font-size:1rem;font-weight:500;color:var(--red);margin-bottom:1.1rem}
 .purpose{font-size:clamp(1.55rem,4.4vw,2.6rem);font-weight:300;line-height:1.25;letter-spacing:-.01em;max-width:30em}
+
+/* ---------- oficinas (Contacto) ---------- */
+.office h3{font-size:1.05rem;font-weight:500;margin-bottom:.35rem}
+.office p{margin:0 0 .3rem}
+.office address{font-style:normal;font-size:.95rem;line-height:1.5;color:var(--ink-2)}

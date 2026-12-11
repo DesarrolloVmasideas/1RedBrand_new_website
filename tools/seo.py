@@ -46,7 +46,14 @@ def url(path):
 def org():
     return {"@type": "Organization", "@id": ORG_ID, "name": "1RedBrand", "legalName": "1RedBrand LLC",
             "url": SITE + "/", "logo": SITE + "/assets/img/logo-1redbrand.png", "image": SITE + OG_IMAGE,
-            "email": "hello@1redbrand.com", "foundingDate": "2015", "slogan": "Empoderamos a las organizaciones para preservar el valor de su identidad de marca, su comunicación con clientes y su fidelización, de manera automatizada, eficiente y a gran escala.", "description": ORG_DESC}
+            "email": "hello@1redbrand.com", "telephone": "+1-786-794-2828",
+            "address": [
+                {"@type": "PostalAddress", "streetAddress": "333 SE 2nd Ave, Suite 2000", "addressLocality": "Miami", "addressRegion": "FL", "postalCode": "33131", "addressCountry": "US"},
+                {"@type": "PostalAddress", "streetAddress": "Priv. 25A Sur 913-2, La Paz", "addressLocality": "Puebla", "addressRegion": "Pue.", "postalCode": "72160", "addressCountry": "MX"}],
+            "contactPoint": [
+                {"@type": "ContactPoint", "contactType": "sales", "telephone": "+1-786-794-2828", "email": "hello@1redbrand.com", "areaServed": "US", "availableLanguage": ["es", "en"]},
+                {"@type": "ContactPoint", "contactType": "sales", "telephone": "+52-222-231-7375", "email": "hello@1redbrand.com", "areaServed": "MX", "availableLanguage": ["es", "en"]}],
+            "foundingDate": "2015", "slogan": "Empoderamos a las organizaciones para preservar el valor de su identidad de marca, su comunicación con clientes y su fidelización, de manera automatizada, eficiente y a gran escala.", "description": ORG_DESC}
 
 def website():
     return {"@type": "WebSite", "@id": WEB_ID, "url": SITE + "/", "name": "1RedBrand",

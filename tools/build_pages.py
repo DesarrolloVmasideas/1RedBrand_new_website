@@ -11,7 +11,7 @@ from clients_data import CLIENTS
 import seo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "26"
+V = "28"
 MOD = {m["id"]: m for m in MODULES}
 IND = {d["id"]: d for d in INDUSTRIES}
 
@@ -79,6 +79,18 @@ def header(section, current_id=None):
   </div>
 </header>'''
 
+BADGES = [("esr", "Distintivo ESR, Empresa Socialmente Responsable", 40), ("aegisward", "AEGISWARD", 34),
+          ("intertek", "Intertek", 34), ("dnb", "Dun & Bradstreet", 20)]
+
+def badges_html(prefix="/"):
+    """Distintivos y certificaciones del footer (PNG blancos generados con tools/make_badges.py)."""
+    lis = ""
+    for slug, name, dh in BADGES:
+        w, h = png_size(os.path.join(ROOT, "assets", "img", "badges", f"{slug}.png"))
+        lis += f'<li><img src="{prefix}assets/img/badges/{slug}.png?v={V}" alt="{esc_attr(name)}" width="{w}" height="{h}" style="--h:{dh}" loading="lazy" decoding="async"></li>'
+    return (f'<div class="footer__badges"><h3>{B("Certificaciones y distintivos", "Certifications and recognitions")}</h3>'
+            f'<ul>{lis}</ul></div>\n    ')
+
 def footer():
     mods = "".join(f'<li><a href="/plataforma/{m["id"]}/">{B(m["name"])}</a></li>' for m in MODULES)
     inds = "".join(f'<li><a href="/industrias/{d["id"]}/">{B(d["name"])}</a></li>' for d in INDUSTRIES)
@@ -98,7 +110,7 @@ def footer():
         <li><a href="/compania/">{B("Nosotros", "About")}</a></li>
         <li><a href="/contacto/">{B("Contacto", "Contact")}</a></li></ul></div>
     </div>
-    <div class="footer__legal">
+    {badges_html()}<div class="footer__legal">
       <span>© 2026 1RedBrand LLC · <a href="https://www.1redbrand.com/en/Aviso_de_Privacidad_1RedBrand.pdf" target="_blank" rel="noopener">{B("Aviso de privacidad", "Privacy notice")}</a> · <a href="/terminos/">{B("Términos y condiciones", "Terms and conditions")}</a></span>
       <button class="lang lang--foot" type="button" data-lang-toggle aria-label="Cambiar idioma / Change language">
         <span class="lang__opt" data-v="es">Español</span><span class="lang__opt" data-v="en">English</span>
@@ -635,7 +647,12 @@ def contact_page():
     <aside style="display:grid;gap:1rem;align-content:start">
       <h2 style="font-size:clamp(1.5rem,4vw,2rem)">{B("Escríbenos directo", "Write to us directly")}</h2>
       <p><a class="link" href="mailto:hello@1redbrand.com">hello@1redbrand.com</a></p>
-      <p class="lede" style="font-size:.95rem">{B("Teléfono y dirección: pendientes de confirmar qué datos se publican.", "Phone and address: pending confirmation of which details are public.")}</p>
+      <div class="office"><h3>{B("Estados Unidos", "United States")}</h3>
+        <p><a class="link" href="tel:+17867942828">+1 (786) 794-2828</a></p>
+        <address>333 SE 2nd Ave, Suite 2000<br>Miami, FL 33131<br>{B("Estados Unidos", "United States")}</address></div>
+      <div class="office"><h3>{B("México", "Mexico")}</h3>
+        <p><a class="link" href="tel:+522222317375">+52 222 231 7375</a></p>
+        <address>Priv. 25A Sur 913-2, La Paz<br>Puebla, Pue., C.P. 72160<br>{B("México", "Mexico")}</address></div>
     </aside>
   </div>
 </section>'''
@@ -653,6 +670,8 @@ def update_home_nav():
     src = re.sub(r'main\.js\?v=\d+', f"main.js?v={V}", src)
     src = re.sub(r'contact-form\.js\?v=\d+', f"contact-form.js?v={V}", src)
     src = re.sub(r'content\.js\?v=\d+', f"content.js?v={V}", src)
+    src = re.sub(r'<div class="footer__badges">.*?</div>\n\s*', "", src, count=1, flags=re.S)
+    src = re.sub(r'(\n\s*)(<div class="footer__legal">)', lambda m: m.group(1) + badges_html("") + m.group(2), src, count=1)
     src = update_home_seo(src)
     open(p, "w", encoding="utf-8").write(src)
 

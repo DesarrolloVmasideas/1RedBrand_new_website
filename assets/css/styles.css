@@ -694,3 +694,9 @@ html,body{overflow-x:clip}
   .marquee__list{animation:none}
   .marquee__list[aria-hidden]{display:none}
 }
+
+/* ---------- certificaciones y distintivos (footer) ---------- */
+.footer__badges{margin-top:3rem}
+.footer__badges ul{display:flex;flex-wrap:wrap;align-items:center;gap:1.6rem clamp(2rem,5vw,3.6rem);margin:0;padding:0;list-style:none}
+.footer__badges li{margin:0}
+.footer__badges img{display:block;width:auto;height:calc(var(--h) * 1px);opacity:.82}
