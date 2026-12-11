@@ -336,16 +336,7 @@ def industry_page(d):
     mods = "".join(tl_item(small_glyph(MOD[k]["glyph"]), MOD[k]["name"], MOD[k]["promise"], f"/plataforma/{k}/", ("Ver el módulo", "See the module")) for k in d["mods"])
     clients = ""
     if d["clients"]:
-        names = "".join(f"<li>{c}</li>" for c in d["clients"])
-        clients = f'''
-<section class="clients">
-  <div class="wrap">
-    <div class="sec-head" style="margin-bottom:0">
-      <h2>{B("Ya gobiernan su marca con 1RedBrand.", "Already governing their brand with 1RedBrand.")}</h2>
-    </div>
-    <ul class="clients__names">{names}</ul>
-  </div>
-</section>'''
+        clients = "\n" + clients_bar()
     body = f'''{hero([HOME, (("Industrias", "Industries"), "/industrias/"), (d["name"], None)], d["name"], d["pain"], d["lede"],
         [(d["cta"], "/contacto/"), (("Ver los módulos", "See the modules"), "#modulos")], d["glyph"])}
 

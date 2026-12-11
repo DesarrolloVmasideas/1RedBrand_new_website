@@ -189,12 +189,6 @@ a.tl-item .tl-name{background:linear-gradient(var(--red),var(--red)) 0 100%/0 1.
 @media (min-width:960px){ .loop-note{padding-left:calc(52px + 1.6rem)} }
 
 /* ---------- clientes con nombre (sin logotipos) ---------- */
-.clients{background:var(--ink);color:#fff;padding:110px 0 130px}
-.clients::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-1px;height:80px;z-index:0;background:var(--paper);clip-path:ellipse(62% 100% at 60% 100%)}
-.clients::before{content:"";position:absolute;left:-10%;right:-10%;top:-1px;height:70px;z-index:0;background:var(--paper);clip-path:ellipse(60% 100% at 38% 0%)}
-.clients__names{display:flex;flex-wrap:wrap;gap:.4rem 2.2rem;margin-top:1.8rem}
-.clients__names li{font-size:clamp(1.7rem,6vw,3.2rem);font-weight:300;letter-spacing:-.03em;line-height:1.15}
-.clients .lede{color:#cfc9c9}
 
 /* ---------- cifras ---------- */
 .fig{display:grid;gap:.5rem}
